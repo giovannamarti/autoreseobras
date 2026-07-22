@@ -11,7 +11,6 @@ import java.util.List;
 
     @Mapper(componentModel = "spring")
     public interface ObrasConverter {
-        @Mapping(source = "id", target= "id")
         @Mapping(source = "dataPublicacao",target = "dataPublicacao")
         ObrasEntity paraObrasEntity(ObrasDTO dto);
 

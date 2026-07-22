@@ -1,4 +1,4 @@
-package autoreseobras.autoreseobras.infrastructure.client.client;
+package autoreseobras.autoreseobras.infrastructure.client;
 
 
 import autoreseobras.autoreseobras.business.dtos.UsuarioDTO;

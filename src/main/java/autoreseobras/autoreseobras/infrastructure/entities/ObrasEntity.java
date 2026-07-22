@@ -1,21 +1,32 @@
 package autoreseobras.autoreseobras.infrastructure.entities;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
-
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Entity
+@Table(name = "OBRAS")
 public class ObrasEntity {
-    @Enumerated(EnumType.STRING)
+
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "nome", nullable = false)
     private String nome;
 
     @Column(name = "descricao")
-    private LocalDate descricao;
+    private String descricao;
 
-    @Column(name = "datapublicacao", nullable = false)
-    private String dataPublicacao;
+    @Column(name = "dataPublicacao", nullable = false)
+    private LocalDate dataPublicacao;
 
     @ManyToMany(mappedBy = "obras")
     private List<AutoresEntity> autores;

@@ -9,7 +9,6 @@ import java.util.List;
 
 @Mapper (componentModel = "spring")
 public interface AutoresConverter {
-    @Mapping(source = "id", target= "id")
     @Mapping(source = "dataNascimento",target = "dataNascimento")
     AutoresEntity paraAutoresEntity(AutoresDTO dto);
 

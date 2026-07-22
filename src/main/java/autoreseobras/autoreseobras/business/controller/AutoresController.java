@@ -16,14 +16,22 @@ public class AutoresController {
     private final AutoresService autoresService;
 
     @PostMapping
-    public ResponseEntity<AutoresDTO> cadastrarAutores (@RequestBody AutoresDTO dto){
-        return ResponseEntity.ok(autoresService.cadastrarAutores(dto));
+    public ResponseEntity<AutoresDTO> cadastrarAutores (@RequestBody AutoresDTO dto,
+                                                        @RequestHeader("Authorization") String token){
+        String paisOrigem = dto.getPaisOrigem();
+        return ResponseEntity.ok(autoresService.cadastrarAutores(dto,token));
     }
 
     @GetMapping
-    public ResponseEntity<AutoresDTO>buscaAutoresPorId(@RequestParam("id") String id) {
+    public ResponseEntity<AutoresDTO>buscaAutoresPorId(@RequestParam("id") Long id) {
         AutoresDTO autores = autoresService.buscaAutoresPorId(id);
         return ResponseEntity.ok(autores);
+
+    }
+        @GetMapping("/todos")
+        public ResponseEntity<List<AutoresDTO>>buscaListaAutores() {
+            List<AutoresDTO> autores = autoresService.buscaListaAutores();
+            return ResponseEntity.ok(autores);
 
     }
 

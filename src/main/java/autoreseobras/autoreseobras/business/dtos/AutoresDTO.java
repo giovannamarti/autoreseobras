@@ -17,12 +17,12 @@ import java.util.Date;
     public class AutoresDTO implements Serializable {
 
 
-        private String nome;
-        private String sexp;
+        private String nomeAutor;
+        private String sexoAutor;
         private String email;
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
         private String dataNascimento;
-        private String paisDeOrigem;
+        private String paisOrigem;
         private String cpf;
 
     }

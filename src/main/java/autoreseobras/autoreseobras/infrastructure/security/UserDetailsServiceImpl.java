@@ -3,8 +3,9 @@ package autoreseobras.autoreseobras.infrastructure.security;
 
 
 
-import com.javanauta.agendador.tarefas.business.dto.UsuarioDTO;
-import com.javanauta.agendador.tarefas.infrastructure.client.UsuarioClient;
+
+import autoreseobras.autoreseobras.business.dtos.UsuarioDTO;
+import autoreseobras.autoreseobras.infrastructure.client.UsuarioClient;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.security.core.userdetails.User;

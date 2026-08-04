@@ -5,7 +5,6 @@ import lombok.*;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
     @Getter
@@ -30,9 +29,9 @@ import java.util.List;
             M, F
         }
 
-        @Enumerated(EnumType.STRING)
+
         @Column(name = "sexo", nullable = false, length = 1)
-        private Sexo sexoAutor;
+        private char sexoAutor;
 
         @Column(name = "email", nullable = false, unique = true)
         private String email;

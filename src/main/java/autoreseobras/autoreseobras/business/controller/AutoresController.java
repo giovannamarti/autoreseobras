@@ -16,32 +16,41 @@ public class AutoresController {
     private final AutoresService autoresService;
 
     @PostMapping
-    public ResponseEntity<AutoresDTO> cadastrarAutores (@RequestBody AutoresDTO dto,
-                                                        @RequestHeader("Authorization") String token){
-        String paisOrigem = dto.getPaisOrigem();
-        return ResponseEntity.ok(autoresService.cadastrarAutores(dto,token));
+    public ResponseEntity<AutoresDTO> cadastrarAutores(@RequestBody AutoresDTO dto) {
+        return ResponseEntity.ok(autoresService.cadastrarAutores(dto));
     }
 
     @GetMapping
-    public ResponseEntity<AutoresDTO>buscaAutoresPorId(@RequestParam("id") Long id) {
+    public ResponseEntity<AutoresDTO> buscaAutoresPorId(@RequestParam("id") Long id) {
         AutoresDTO autores = autoresService.buscaAutoresPorId(id);
         return ResponseEntity.ok(autores);
 
     }
-        @GetMapping("/todos")
-        public ResponseEntity<List<AutoresDTO>>buscaListaAutores() {
-            List<AutoresDTO> autores = autoresService.buscaListaAutores();
-            return ResponseEntity.ok(autores);
+
+    @GetMapping("/todos")
+    public ResponseEntity<List<AutoresDTO>> buscaListaAutores() {
+        List<AutoresDTO> autores = autoresService.buscaListaAutores();
+        return ResponseEntity.ok(autores);
 
     }
 
-   @DeleteMapping
-    public ResponseEntity<Void> deletaAutorporId(@RequestParam("id")String id) {
-       return ResponseEntity.noContent().build();
+    @PatchMapping("/alterar")
+    public ResponseEntity<AutoresDTO> alteraNomeAutores(@RequestParam("id") Long id,
+                                                          @RequestParam("nome") String nome) {
+        AutoresDTO autores = autoresService.alteraNomeAutores(id,nome);
+        return ResponseEntity.ok(autores);
 
 
-   }
+    }
 
+    @DeleteMapping
+    public ResponseEntity<Void> deletaAutorporId(@RequestParam("id") Long id) {
+        autoresService.deletaAutorporId(id);
+        return ResponseEntity.noContent().build();
+
+
+
+    }
 
 
 }

@@ -1,12 +1,9 @@
 package autoreseobras.autoreseobras.business.controller;
 
 
-import autoreseobras.autoreseobras.business.dtos.AutoresDTO;
 import autoreseobras.autoreseobras.business.dtos.ObrasDTO;
-import autoreseobras.autoreseobras.business.service.AutoresService;
 import autoreseobras.autoreseobras.business.service.ObrasService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,9 +16,8 @@ public class ObrasController {
     private final ObrasService obrasService;
 
     @PostMapping
-    public ResponseEntity<ObrasDTO> cadastrarObras (@RequestBody ObrasDTO dto,
-                                                    @RequestHeader("Authorization") String token){
-        return ResponseEntity.ok(obrasService.cadastrarObras(dto,token));
+    public ResponseEntity<ObrasDTO> cadastrarObras (@RequestBody ObrasDTO dto){
+        return ResponseEntity.ok(obrasService.cadastrarObras(dto));
     }
 
 
@@ -40,14 +36,23 @@ public class ObrasController {
 
     }
 
-    @GetMapping("/todos")
+    @PatchMapping("/alterar")
+    public ResponseEntity<ObrasDTO> alteraNomeObras(@RequestParam("id") Long id,
+                                                          @RequestParam("nome") String nome) {
+        ObrasDTO obras = obrasService.alteraNomeObras(id, nome);
+        return ResponseEntity.ok(obras);
+
+    }
+
+        @GetMapping("/todos")
     public ResponseEntity<List<ObrasDTO>>buscaListaObras() {
         List<ObrasDTO> obras = obrasService.buscaListaObras();
         return ResponseEntity.ok(obras);
 
     }
     @DeleteMapping
-    public ResponseEntity<Void> deletaObrasporId(@RequestParam("id")String id) {
+    public ResponseEntity<Void> deletaObrasporId(@RequestParam("id")Long id) {
+        obrasService.deletaObrasporId(id);
         return ResponseEntity.noContent().build();
 
 

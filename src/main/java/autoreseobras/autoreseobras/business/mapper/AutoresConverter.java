@@ -19,3 +19,6 @@ public interface AutoresConverter {
     List<AutoresDTO> paraListaAutoresDTO(List<AutoresEntity> entities);
 
 }
+
+
+

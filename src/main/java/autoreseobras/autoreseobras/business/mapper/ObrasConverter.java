@@ -16,8 +16,6 @@ import java.util.List;
 
         ObrasDTO paraObrasDTO (ObrasEntity entity);
 
-        List<ObrasEntity> paraListaObrasEntity(List<ObrasDTO> dtos);
-
         List<ObrasDTO> paraListaObrasDTO(List<ObrasEntity> entities);
 
     }

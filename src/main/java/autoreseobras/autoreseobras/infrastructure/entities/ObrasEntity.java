@@ -11,6 +11,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 @Entity
+@Data
 @Table(name = "OBRAS")
 public class ObrasEntity {
 
@@ -20,7 +21,7 @@ public class ObrasEntity {
     private Long id;
 
     @Column(name = "nome", nullable = false)
-    private String nome;
+    private String nomeObra;
 
     @Column(name = "descricao")
     private String descricao;
